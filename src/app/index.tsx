@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Button, FlatList, Image, StyleSheet, Text, TextInput, View } from 'react-native'
 
 export default function HomeScreen() {
-  const [list, setList] = useState([])
+  const [list, setList] = useState<string[]>([])
   const [value, setValue] = useState<string>("")
   const [respDaApi, setRespDaApi] = useState<any>({})
   const [error, setError] = useState(false)
@@ -20,15 +20,8 @@ export default function HomeScreen() {
       }
     })
 
-  const options = {method: 'GET', url: ` https://pokeapi.co/api/v2/pokemon?limit=30 `};
-
-  try {
-    const { data } = await axios.request(options);
-      console.log(data);
-  } catch (error) {
-      console.error(error);
+    
 }
-  }
 
   return (
     <View style={styles.container}>
@@ -46,19 +39,10 @@ export default function HomeScreen() {
 
       <FlatList
         data={list}
-        style={styles.scrollStyle}
         renderItem={({item}) => {
           return (
-              <View 
-                style={styles.contentList}
-              >
-                ListEmptyComponent={
-              <Text style={styles.vazio}>
-                Nenhum pokemon encontrado.
-              </Text>
-              }
+              <View>
                 <Text>{item}</Text>
-
               </View>
             )
         }}
@@ -90,7 +74,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingBottom: 80,
-    backgroundColor: 'lightgreen'
+    backgroundColor: 'lightgray'
   },
 
   styleImage: {
