@@ -3,9 +3,9 @@ import { useState } from 'react'
 import { Button, FlatList, Image, StyleSheet, Text, TextInput, View } from 'react-native'
 
 export default function HomeScreen() {
-  const [list, setList] = useState<string[]>([])
+  const [list, setList] = useState<any>({})
   const [value, setValue] = useState<string>("")
-  const [respDaApi, setRespDaApi] = useState<any>({})
+  const [respDaApi, setRespDaApi] = useState<any>({}) // any:permite que a resposta da API tenha propriedades como image, name, status
   const [error, setError] = useState(false)
 
   const chamaApi = async () => {
@@ -19,9 +19,17 @@ export default function HomeScreen() {
         setError(true)
       }
     })
+  }
 
-    
-}
+  const chamaLista = async () => {
+    await axios.get(`https://pokeapi.co/api/v2/pokemon?limit=200`).then((resp) => {
+        setList(resp.data)
+    })
+  }
+
+  console.log("list", list.results)
+
+  
 
   return (
     <View style={styles.container}>
@@ -38,11 +46,13 @@ export default function HomeScreen() {
       <Text style={styles.nome}>{respDaApi?.name}</Text> 
 
       <FlatList
-        data={list}
+        data={list.results}
         renderItem={({item}) => {
+         
           return (
               <View>
-                <Text>{item}</Text>
+                <Text style={{fontSize: 20}}>{item.name}</Text>
+                <Text style={{fontSize: 20}}>{item.url}</Text>
               </View>
             )
         }}
@@ -52,6 +62,12 @@ export default function HomeScreen() {
         title='Buscar Pokemon'
         onPress={chamaApi}
       />
+      
+      <Button
+        title='Buscar Pokemon LISTA'
+        onPress={chamaLista}
+      />
+
       {error && <Text style={{color: 'red'}}>404 = não encontrado</Text>}
     </View>
   );
