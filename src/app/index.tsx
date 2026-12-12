@@ -39,7 +39,7 @@ export default function HomeScreen() {
         style={styles.campoDeTexto}
       />
       <Image
-        source={{uri: respDaApi?.image}}
+        source={{uri: respDaApi?.sprites?.front_default}}
         style={styles.styleImage}
       />
       <Text style={styles.nome}>{respDaApi?.name}</Text> 
